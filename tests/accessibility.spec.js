@@ -32,6 +32,12 @@ for (const width of [320, 1280]) {
       await page.keyboard.press("Enter");
       const dialog = page.getByRole("dialog");
       await expect(dialog.getByRole("heading")).toBeFocused();
+      const source = dialog.getByRole("link", { name: "View source on GitLab" });
+      if (name === "Openband") {
+        await expect(source).toHaveAttribute("href", "https://gitlab.com/otherhours/openband");
+      } else {
+        await expect(source).toHaveCount(0);
+      }
       await audit(page);
       await dialog.getByRole("button", { name: "Close dialog" }).focus();
       await page.keyboard.press("Shift+Tab");
@@ -75,6 +81,10 @@ test("Project links and content work without JavaScript", async ({
     await page.goto("/");
     await page.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp("/" + slug + "/$"));
+    if (slug === "openband") {
+      await expect(page.getByRole("link", { name: "View source on GitLab" }))
+        .toHaveAttribute("href", "https://gitlab.com/otherhours/openband");
+    }
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
   await page.close();

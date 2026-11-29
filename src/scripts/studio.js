@@ -4,6 +4,7 @@ const dialog = document.querySelector("#panel");
 const title = document.querySelector("#panel-title");
 const output = document.querySelector("#output");
 const action = document.querySelector("#action");
+const sourceLink = document.querySelector("#source-link");
 const advance = document.querySelector("#advance");
 const timed = document.querySelector("#timed");
 const lucky = document.querySelector("#lucky");
@@ -31,6 +32,9 @@ function openPanel(id, control) {
   advance.hidden = true;
   output.textContent = current.items[0];
   action.textContent = current.button;
+  sourceLink.hidden = !current.sourceUrl;
+  if (current.sourceUrl) sourceLink.href = current.sourceUrl;
+  else sourceLink.removeAttribute("href");
   dialog.showModal();
   title.focus();
 }

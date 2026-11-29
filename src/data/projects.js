@@ -13,6 +13,7 @@ export const panels = {
   openband: {
     category: "Workbench / news reader",
     title: "Openband",
+    sourceUrl: "https://gitlab.com/otherhours/openband",
     description:
       "The Daily Dial gathers your morning news into one edition. Tune through the headlines, open a story, or compare how different sources cover it. Here’s a sample from the fictional Otherhours Gazette.",
     button: "Next headline",
