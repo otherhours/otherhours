@@ -9,13 +9,24 @@ import { projects } from '../data/projects.js';
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#201e1b">
+    <meta name="theme-color" content="#0c291e">
     <meta name="description" content="Hugo’s independent software studio for side projects, small experiments, and one-more-commit evenings.">
     <title>otherhours — Independent software studio</title>
     <link rel="icon" href="./crt-mark.svg">
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to main content</a>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+      <defs>
+        <filter id="heritage-inks" color-interpolation-filters="sRGB">
+          <!-- Map the poster’s dark, cream, and orange inks to green, cream, and gold. -->
+          <feColorMatrix type="matrix" values="1.109242 -0.122397 0 0 -0.077741
+                                               0.713622  0.142852 0 0  0.054426
+                                              -0.112876  0.948457 0 0  0.020229
+                                               0         0        0 1  0" />
+        </filter>
+      </defs>
+    </svg>
     <header>
       <div class="wrap mast">
         <a href="#top" class="wordmark" aria-label="Otherhours home"><img class="mark" src="./crt-mark.svg" alt="" width="32" height="32">otherhours</a>
@@ -34,7 +45,7 @@ import { projects } from '../data/projects.js';
             <button class="lucky" id="lucky" type="button" aria-haspopup="dialog" hidden><span class="dice" aria-hidden="true">⚄</span> Surprise me</button>
           </div>
         </div>
-        <div class="art"><img src="./night-computer.jpg" width="1536" height="1024" alt="A smiling halftone desktop computer orbiting an orange sun."></div>
+        <div class="art"><img src="./night-computer.jpg" width="1536" height="1024" alt="A smiling halftone desktop computer orbiting a gold sun."></div>
       </section>
       <div class="tape" aria-hidden="true"><div>{Array.from({length: 2}, () => ['SOFTWARE','SIDE QUESTS','EXPERIMENTS','INTERNET OBJECTS'].map(word => <>{word}<b>//</b></>))}</div></div>
       <section id="workbench" tabindex="-1" class="wrap work" aria-labelledby="work-title">

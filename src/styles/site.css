@@ -1,9 +1,10 @@
 :root {
-  --bg: #201e1b;
-  --paper: #f4edda;
-  --orange: #ff7846;
-  --muted: #c1bdb1;
-  --line: #504d45;
+  --bg: #0c291e;
+  --paper: #f3ebd0;
+  --gold: #f4ca38;
+  --muted: #bac9b5;
+  --line: #375345;
+  --panel: #153829;
   --mono:
     "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: dark;
@@ -16,6 +17,8 @@
   box-sizing: border-box;
 }
 body {
+  min-height: 100vh;
+  background: var(--bg);
   margin: 0;
 }
 button,
@@ -31,7 +34,7 @@ button {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--gold);
   outline-offset: 5px;
 }
 .wrap {
@@ -39,6 +42,7 @@ a:focus-visible {
   margin: auto;
 }
 header {
+  background: #113523;
   border-bottom: 1px solid var(--line);
 }
 .mast {
@@ -91,7 +95,7 @@ nav button,
 }
 nav :hover,
 .lucky:hover {
-  color: var(--orange);
+  color: var(--gold);
 }
 .time {
   display: flex;
@@ -144,7 +148,7 @@ nav :hover,
 .lamp {
   width: 8px;
   height: 8px;
-  background: var(--orange);
+  background: var(--gold);
   display: inline-block;
 }
 .hero h1,
@@ -163,10 +167,10 @@ nav :hover,
   font-family: "Baskerville", "Times New Roman", serif;
   font-weight: 500;
   letter-spacing: -0.065em;
-  color: var(--orange);
+  color: var(--gold);
 }
 .lead {
-  color: #d1cdc0;
+  color: #dae2c9;
   line-height: 1.55;
   font-size: clamp(1.05rem, 1.35vw, 1.25rem);
   max-width: 26.5em;
@@ -188,11 +192,11 @@ nav :hover,
   border-radius: 3px;
 }
 .primary {
-  background: var(--orange);
-  color: #211e19;
+  background: var(--gold);
+  color: #113725;
 }
 .primary:hover {
-  background: #ff956e;
+  background: #ffdd76;
 }
 .lucky {
   display: flex;
@@ -210,6 +214,7 @@ nav :hover,
   min-width: 0;
 }
 .art img {
+  filter: url("#heritage-inks");
   display: block;
   width: 100%;
   mask-image:
@@ -218,11 +223,12 @@ nav :hover,
   mask-composite: intersect;
 }
 .tape {
-  background: var(--paper);
-  color: var(--bg);
+  background: #17452e;
+  color: var(--gold);
   overflow: hidden;
   padding: 0.85rem 0;
-  border-block: 1px solid var(--paper);
+  border-top: 1px solid #517045;
+  border-bottom: 3px double #8c863e;
 }
 .tape div {
   display: flex;
@@ -236,7 +242,7 @@ nav :hover,
   letter-spacing: 0.12em;
 }
 .tape b {
-  color: #bf4b20;
+  color: #d1b84c;
   font-size: 1em;
   letter-spacing: -0.09em;
 }
@@ -257,7 +263,7 @@ nav :hover,
   line-height: 1.12;
 }
 .section-heading h2 span {
-  color: var(--orange);
+  color: var(--gold);
 }
 .meta {
   font-size: 0.76rem;
@@ -276,6 +282,7 @@ nav :hover,
   min-width: 0;
 }
 .cover {
+  border: 1px solid #48634c;
   overflow: hidden;
   position: relative;
   aspect-ratio: 12/7;
@@ -297,7 +304,7 @@ nav :hover,
   line-height: 1;
   left: 7%;
   top: 11%;
-  color: #25251e;
+  color: #232a21;
 }
 .day strong {
   font:
@@ -331,7 +338,7 @@ nav :hover,
 }
 .card-title span {
   font: 1.4rem var(--mono);
-  color: var(--orange);
+  color: var(--gold);
 }
 .card p {
   font-size: 0.83rem;
@@ -358,14 +365,14 @@ footer .mark {
 dialog {
   width: min(90vw, 510px);
   padding: 0;
-  color: var(--bg);
-  background: var(--paper);
-  border: 1px solid var(--bg);
+  color: var(--paper);
+  background: var(--panel);
+  border: 1px solid #668064;
   border-radius: 4px;
-  box-shadow: 9px 9px var(--orange);
+  box-shadow: 6px 6px #967f39;
 }
 dialog::backdrop {
-  background: #100e0bd9;
+  background: #06100ceb;
 }
 .paper {
   padding: clamp(1.4rem, 4vw, 2.25rem);
@@ -377,13 +384,13 @@ dialog::backdrop {
   margin-bottom: 1.3rem;
 }
 .dialog-head .meta {
-  color: #575044;
+  color: #c0d1b9;
 }
 .dialog-head button {
   background: none;
-  color: inherit;
+  color: #efe8cf;
   font-size: 1.6rem;
-  border: 1px solid #afa899;
+  border: 1px solid #71866c;
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -394,16 +401,20 @@ dialog::backdrop {
   font-size: 1.07rem;
 }
 .try {
+  color: #f0e9d1;
   font: 1rem/1.55 var(--mono);
-  background: #e5ddc7;
-  border-left: 3px solid #b34d28;
+  background: #0d291e;
+  border-left: 3px solid #b89949;
   padding: 1rem;
   margin: 1.35rem 0;
   white-space: pre-line;
 }
 .paper .button {
   font-family: var(--mono);
-  border-color: var(--bg);
+  border-color: var(--gold);
+}
+.paper .primary {
+  color: #11281b;
 }
 @media (min-width: 1550px) {
   .hero {
@@ -557,9 +568,12 @@ dialog::backdrop {
   outline: 3px solid var(--paper);
   outline-offset: 3px;
 }
-.paper :focus-visible,
+.paper :focus-visible {
+  outline: 3px solid #ffdf70;
+  outline-offset: 3px;
+}
 .skip-link:focus-visible {
-  outline: 3px solid #6b3016;
+  outline: 3px solid #26553c;
   outline-offset: 3px;
 }
 .card {
@@ -607,16 +621,16 @@ nav a,
   display: flex;
   gap: 0.65rem;
 }
-.secondary {
+.paper .secondary {
   background: transparent;
-  color: var(--bg);
-  border-color: var(--bg);
+  color: #efe8cf;
+  border-color: #71866c;
 }
 .paper {
-  color-scheme: light;
+  color-scheme: dark;
 }
 .paper .meta {
-  color: #575044;
+  color: #c0d1b9;
 }
 #pace-control {
   display: flex;
@@ -629,7 +643,7 @@ nav a,
 #timed {
   width: 1.2rem;
   height: 1.2rem;
-  accent-color: #743015;
+  accent-color: var(--gold);
 }
 .dialog-head button {
   width: 44px;
@@ -642,20 +656,20 @@ dialog {
 .detail-page .paper {
   max-width: 42rem;
   margin: 5vh auto;
-  background: var(--paper);
-  color: var(--bg);
+  background: var(--panel);
+  color: var(--paper);
 }
 .detail-page a {
   text-decoration: underline;
 }
 .day {
-  background: #efa94a;
+  background: #dab758;
 }
 .marsh {
-  background: #afbc89;
+  background: #97ae7e;
 }
 .fable {
-  background: #b7a3d0;
+  background: #b5a2ba;
 }
 .marsh strong {
   text-transform: uppercase;
