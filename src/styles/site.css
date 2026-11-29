@@ -237,8 +237,8 @@ nav :hover,
 }
 .tape b {
   color: #bf4b20;
-  font-size: 1.5rem;
-  line-height: 0.8;
+  font-size: 1em;
+  letter-spacing: -0.09em;
 }
 .work {
   padding: 3.3rem 0 4.5rem;

@@ -36,7 +36,7 @@ import { projects } from '../data/projects.js';
         </div>
         <div class="art"><img src="./night-computer.jpg" width="1536" height="1024" alt="A smiling halftone desktop computer orbiting an orange sun."></div>
       </section>
-      <div class="tape" aria-hidden="true"><div>{Array.from({length: 2}, () => ['SOFTWARE','SIDE QUESTS','EXPERIMENTS','INTERNET OBJECTS'].map(word => <>{word}<b>✳</b></>))}</div></div>
+      <div class="tape" aria-hidden="true"><div>{Array.from({length: 2}, () => ['SOFTWARE','SIDE QUESTS','EXPERIMENTS','INTERNET OBJECTS'].map(word => <>{word}<b>//</b></>))}</div></div>
       <section id="workbench" tabindex="-1" class="wrap work" aria-labelledby="work-title">
         <div class="section-heading"><h2 id="work-title">The workbench<span>.</span></h2><span class="meta">[ Selected projects ]</span></div>
         <div class="cards">{projects.map(project => <ProjectCard project={project} />)}</div>
