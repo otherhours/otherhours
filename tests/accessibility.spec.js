@@ -26,7 +26,7 @@ for (const width of [320, 1280]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     await audit(page);
-    for (const name of ["Studio info", "Daymark", "Marshward", "Fable"]) {
+    for (const name of ["Studio info", "Openband", "Marshward", "Fable"]) {
       const trigger = page.getByRole("link", { name, exact: true });
       await trigger.focus();
       await page.keyboard.press("Enter");
@@ -67,7 +67,7 @@ test("Project links and content work without JavaScript", async ({
     baseURL: "http://127.0.0.1:4371",
   });
   for (const [name, slug] of [
-    ["Daymark", "daymark"],
+    ["Openband", "openband"],
     ["Marshward", "marshward"],
     ["Fable", "fable"],
     ["Studio info", "studio"],
