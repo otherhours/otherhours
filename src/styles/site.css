@@ -58,34 +58,9 @@ header {
 .mark {
   width: 29px;
   height: 29px;
-  display: inline-block;
-  background: var(--orange);
-  clip-path: polygon(
-    40% 0,
-    60% 0,
-    60% 26%,
-    80% 7%,
-    94% 22%,
-    74% 41%,
-    100% 41%,
-    100% 61%,
-    74% 61%,
-    93% 80%,
-    79% 94%,
-    60% 75%,
-    60% 100%,
-    40% 100%,
-    40% 75%,
-    21% 94%,
-    7% 80%,
-    26% 61%,
-    0 61%,
-    0 41%,
-    26% 41%,
-    7% 22%,
-    21% 7%,
-    40% 26%
-  );
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
 }
 nav {
   margin-left: auto;
@@ -708,7 +683,6 @@ dialog {
   }
 }
 @media (forced-colors: active) {
-  .mark,
   .lamp {
     background: CanvasText;
   }
