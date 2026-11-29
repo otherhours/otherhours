@@ -1,0 +1,16 @@
+---
+import { panels } from '../data/projects.js';
+const { project } = Astro.props;
+const title = panels[project.id].title;
+---
+<article class="card">
+  <div class:list={['cover', project.color]} aria-hidden="true">
+    <canvas data-art={project.id} width="720" height="420"></canvas>
+    <strong>{title}</strong>
+  </div>
+  <div class="card-title">
+    <h3><a href={`./${project.id}/`} data-panel={project.id} aria-describedby={`caption-${project.id}`}>{title}</a></h3>
+    <span aria-hidden="true">＋</span>
+  </div>
+  <p id={`caption-${project.id}`}>{project.caption}</p>
+</article>

@@ -1,0 +1,18 @@
+<dialog id="panel" aria-labelledby="panel-title" aria-describedby="description">
+  <div class="paper">
+    <div class="dialog-head">
+      <span id="category" class="meta"></span>
+      <button id="close" type="button" aria-label="Close dialog">×</button>
+    </div>
+    <h2 id="panel-title" tabindex="-1"></h2>
+    <p id="description"></p>
+    <label id="pace-control" hidden>
+      <input type="checkbox" id="timed"> Play against the clock
+    </label>
+    <div class="try" id="output" role="status" aria-atomic="true"></div>
+    <div class="dialog-actions">
+      <button id="action" type="button" class="button primary"></button>
+      <button id="advance" type="button" class="button secondary" hidden>Wait for the scout</button>
+    </div>
+  </div>
+</dialog>

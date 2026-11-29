@@ -1,0 +1,19 @@
+{
+  "name": "otherhours",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:a11y": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "astro": "7.3.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.63.0"
+  }
+}

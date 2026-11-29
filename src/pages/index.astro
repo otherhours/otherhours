@@ -1,0 +1,52 @@
+---
+import '../styles/site.css';
+import ProjectCard from '../components/ProjectCard.astro';
+import StudioDialog from '../components/StudioDialog.astro';
+import { projects } from '../data/projects.js';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#201e1b">
+    <meta name="description" content="Hugo’s independent software studio for side projects, small experiments, and one-more-commit evenings.">
+    <title>otherhours — Independent software studio</title>
+    <link rel="icon" href="./mark.svg">
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to main content</a>
+    <header>
+      <div class="wrap mast">
+        <a href="#top" class="wordmark" aria-label="Otherhours home"><i class="mark" aria-hidden="true"></i>otherhours</a>
+        <nav aria-label="Main"><a href="#workbench">Workbench</a><a href="./studio/" data-panel="studio">Studio info</a></nav>
+        <div class="time" hidden><i class="clock" aria-hidden="true"></i><span class="sr-only">Studio time on arrival, Eastern Time: </span><time id="time"></time><span aria-hidden="true"> ET</span></div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="intro">
+          <p class="eyebrow"><span class="lamp" aria-hidden="true"></span>Independent software studio</p>
+          <h1 id="headline">Off the clock.<br><em>On the tools.</em></h1>
+          <p class="lead">A one-person workshop for software, games, and curious little things made after hours.</p>
+          <div class="actions">
+            <a class="button primary" href="#workbench">Explore the work</a>
+            <button class="lucky" id="lucky" type="button" aria-haspopup="dialog" hidden><span class="dice" aria-hidden="true">⚄</span> Surprise me</button>
+          </div>
+        </div>
+        <div class="art"><img src="./night-computer.jpg" width="1536" height="1024" alt="A smiling halftone desktop computer orbiting an orange sun."></div>
+      </section>
+      <div class="tape" aria-hidden="true"><div>{Array.from({length: 2}, () => ['SOFTWARE','SIDE QUESTS','EXPERIMENTS','INTERNET OBJECTS'].map(word => <>{word}<b>✳</b></>))}</div></div>
+      <section id="workbench" tabindex="-1" class="wrap work" aria-labelledby="work-title">
+        <div class="section-heading"><h2 id="work-title">The workbench<span>.</span></h2><span class="meta">[ Selected projects ]</span></div>
+        <div class="cards">{projects.map(project => <ProjectCard project={project} />)}</div>
+      </section>
+    </main>
+    <footer class="wrap"><a class="wordmark" href="#top" aria-label="Otherhours, back to top"><i class="mark" aria-hidden="true"></i>otherhours</a><span class="meta">Made after hours by Hugo</span></footer>
+    <StudioDialog />
+    <script>
+      import '../scripts/studio.js';
+      import '../scripts/covers.js';
+    </script>
+  </body>
+</html>

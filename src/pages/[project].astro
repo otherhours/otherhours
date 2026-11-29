@@ -1,0 +1,25 @@
+---
+import { panels } from '../data/projects.js';
+import '../styles/site.css';
+export function getStaticPaths() {
+  return Object.entries(panels).map(([project, panel]) => ({params: {project}, props: {panel}}));
+}
+const {panel} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{panel.title} | otherhours</title><link rel="icon" href="../mark.svg">
+  </head>
+  <body class="detail-page">
+    <main class="paper">
+      <a href="../#workbench">Back to the workbench</a>
+      <p class="meta">{panel.category}</p>
+      <h1>{panel.title}</h1>
+      <p>{panel.description}</p>
+      {panel.items.map(item => <p class="try">{item}</p>)}
+      {Astro.params.project === 'marshward' && <p>The interactive watchtower game needs JavaScript.</p>}
+    </main>
+  </body>
+</html>
