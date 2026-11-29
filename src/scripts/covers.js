@@ -41,17 +41,17 @@ for (const canvas of document.querySelectorAll("canvas[data-art]")) {
   }
   const ink = "#27271e";
   if (canvas.dataset.art === "daymark") {
-    rect(0, 0, w, h, "#efa94a");
+    rect(0, 0, w, h, "#dab758");
     ctx.beginPath();
     ctx.arc(535, 233, 134, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffdf8b";
+    ctx.fillStyle = "#ffe296";
     ctx.fill();
     for (let i = 0; i < 36; i++) {
       const a = (i * Math.PI) / 18;
       ctx.save();
       ctx.translate(535, 233);
       ctx.rotate(a);
-      rect(145, 0, 210, 2, "#bc752b");
+      rect(145, 0, 210, 2, "#a38035");
       ctx.restore();
     }
     // A rolled newspaper, laid diagonally across the morning sun.
@@ -82,7 +82,7 @@ for (const canvas of document.querySelectorAll("canvas[data-art]")) {
     for (let i = 0; i < 3; i++) rect(-144, 57 + i * 9, 265, 2, ink);
     ctx.restore();
   } else if (canvas.dataset.art === "marshward") {
-    rect(0, 0, w, h, "#afbc89");
+    rect(0, 0, w, h, "#97ae7e");
     for (let i = 0; i < 18; i++) {
       const x = noise() * w,
         y = noise() * h;
@@ -153,8 +153,8 @@ for (const canvas of document.querySelectorAll("canvas[data-art]")) {
     for (let i = 0; i < 22; i++)
       pine(noise() * 720, 350 + noise() * 100, 0.5 + noise() * 0.7);
   } else {
-    rect(0, 0, w, h, "#b7a3d0");
-    ctx.strokeStyle = "#8c77ab";
+    rect(0, 0, w, h, "#b5a2ba");
+    ctx.strokeStyle = "#89718a";
     ctx.lineWidth = 1;
     for (let i = 0; i < 7; i++) {
       ctx.beginPath();
