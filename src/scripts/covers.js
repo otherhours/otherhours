@@ -40,7 +40,7 @@ for (const canvas of document.querySelectorAll("canvas[data-art]")) {
     );
   }
   const ink = "#27271e";
-  if (canvas.dataset.art === "daymark") {
+  if (canvas.dataset.art === "openband") {
     rect(0, 0, w, h, "#dab758");
     ctx.beginPath();
     ctx.arc(535, 233, 134, 0, Math.PI * 2);

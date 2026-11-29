@@ -10,12 +10,12 @@ export const panels = {
       "Office hours\nSomewhere between dinner and “I should probably go to bed.”",
     ],
   },
-  daymark: {
+  openband: {
     category: "Workbench / news reader",
-    title: "Daymark",
+    title: "Openband",
     description:
-      "A personal news desk built around the pleasure of browsing a daily edition. Here’s a pocket version with headlines from the fictional studio paper.",
-    button: "Turn the page",
+      "The Daily Dial gathers your morning news into one edition. Tune through the headlines, open a story, or compare how different sources cover it. Here’s a sample from the fictional Otherhours Gazette.",
+    button: "Next headline",
     items: [
       "OTHERHOURS GAZETTE · FRONT PAGE\nLocal developer opens one more tab. Structural engineers called in.",
       "OTHERHOURS GAZETTE · CULTURE\nUnfinished side project enjoys quiet life as a desktop icon.",
@@ -45,7 +45,7 @@ export const panels = {
 };
 
 export const projects = [
-  { id: "daymark", color: "day", caption: "A personal news desk" },
+  { id: "openband", color: "day", caption: "Tune through your morning news." },
   { id: "marshward", color: "marsh", caption: "A tower defense experiment" },
   { id: "fable", color: "fable", caption: "A notebook from the archive" },
 ];
