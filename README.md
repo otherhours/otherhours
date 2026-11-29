@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-Cloudflare Pages builds the site with `npm run build` and serves the `dist/` directory. The production branch is `main`.
+Production is hosted at https://otherhours.pages.dev. The Pages project uses Direct Upload. To release a new version, build the GitLab `main` branch and upload the contents of `dist/` to the `otherhours` Pages project. A GitLab push by itself does not publish a release.
 
 ## Accessibility checks
 
