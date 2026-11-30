@@ -26,7 +26,7 @@ for (const width of [320, 1280]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     await audit(page);
-    for (const name of ["Studio info", "Openband", "Marshward", "Fable"]) {
+    for (const name of ["Studio info", "Openband", "Take a quick watch", "Fable"]) {
       const trigger = page.getByRole("link", { name, exact: true });
       await trigger.focus();
       await page.keyboard.press("Enter");
@@ -53,7 +53,7 @@ for (const width of [320, 1280]) {
 }
 test("Watchtower can be won without a timer", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Marshward", exact: true }).click();
+  await page.getByRole("link", { name: "Take a quick watch", exact: true }).click();
   await expect(page.getByRole("checkbox")).not.toBeChecked();
   await page.getByRole("button", { name: "Start watch" }).click();
   for (let turn = 0; turn < 3; turn++)
@@ -74,13 +74,13 @@ test("Project links and content work without JavaScript", async ({
   });
   for (const [name, slug] of [
     ["Openband", "openband"],
-    ["Marshward", "marshward"],
+    ["Play Marshward", "marshward"],
     ["Fable", "fable"],
     ["Studio info", "studio"],
   ]) {
     await page.goto("/");
     await page.getByRole("link", { name, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp("/" + slug + "/$"));
+    await expect(page).toHaveURL(new RegExp("/" + slug + "/(?:\\?play=1)?$"));
     if (slug === "openband") {
       await expect(page.getByRole("link", { name: "View source on GitLab" }))
         .toHaveAttribute("href", "https://gitlab.com/otherhours/openband");

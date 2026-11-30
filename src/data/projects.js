@@ -26,8 +26,9 @@ export const panels = {
   marshward: {
     category: "Workbench / game",
     title: "Marshward",
+    dialogTitle: "Watchtower bell",
     description:
-      "Build a keep that can hold for ten waves. Play the tower defense game, or take a quick watch below: wait for the scout to reach the gate, then ring the bell.",
+      "Wait for the scout to reach the gate, then ring the bell. Take your turns at your own pace or play against the clock.",
     button: "Start watch",
     items: ["The gate is quiet. The bell is yours."],
   },
@@ -47,6 +48,6 @@ export const panels = {
 
 export const projects = [
   { id: "openband", color: "day", caption: "Tune through your morning news." },
-  { id: "marshward", color: "marsh", caption: "Play The Standing Keep in your browser." },
+  { id: "marshward", color: "marsh", caption: "A tower defense deckbuilder." },
   { id: "fable", color: "fable", caption: "A notebook from the archive" },
 ];

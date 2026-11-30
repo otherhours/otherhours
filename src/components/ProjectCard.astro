@@ -2,6 +2,7 @@
 import { panels } from '../data/projects.js';
 const { project } = Astro.props;
 const title = panels[project.id].title;
+const playable = project.id === 'marshward';
 ---
 <article class="card">
   <div class:list={['cover', project.color]} aria-hidden="true">
@@ -9,8 +10,13 @@ const title = panels[project.id].title;
     <strong>{title}</strong>
   </div>
   <div class="card-title">
-    <h3><a href={`./${project.id}/`} data-panel={project.id} aria-describedby={`caption-${project.id}`}>{title}</a></h3>
-    <span aria-hidden="true">＋</span>
+    <h3><a href={playable ? '/marshward/?play=1' : `./${project.id}/`} data-panel={playable ? undefined : project.id} aria-describedby={`caption-${project.id}`}>{playable ? 'Play Marshward' : title}</a></h3>
+    <span aria-hidden="true">{playable ? "▶" : "＋"}</span>
   </div>
   <p id={`caption-${project.id}`}>{project.caption}</p>
+  {playable && <a class="quick-watch" href="/marshward/" data-panel="marshward" hidden>Take a quick watch</a>}
 </article>
+<style>
+  .quick-watch { position:relative; z-index:1; display:inline-flex; align-items:center; min-height:44px; color:var(--muted); font:.875rem var(--mono); text-decoration:underline; text-underline-offset:.25em; }
+  .quick-watch:hover { color:var(--gold); }
+</style>
