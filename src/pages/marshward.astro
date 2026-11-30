@@ -1,0 +1,106 @@
+---
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c291e" />
+    <meta name="description" content="Choose a pact, build your towers, and defend the Standing Keep in a browser game from Otherhours." />
+    <link rel="icon" href="/crt-mark.svg" />
+    <title>Marshward · The Standing Keep | otherhours</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#game">Skip to game</a>
+    <header>
+      <div class="wrap mast">
+        <a href="/" class="wordmark" aria-label="Otherhours home"><img class="mark" src="/crt-mark.svg" alt="" width="32" height="32" />otherhours</a>
+        <nav aria-label="Main">
+          <a href="/#workbench">Back to workbench</a>
+          <button id="fullscreen" type="button" hidden>Full screen</button>
+        </nav>
+      </div>
+    </header>
+    <main id="game" tabindex="-1" class="arcade">
+      <div class="marquee">
+        <div><h1>Marshward</h1><span>The Standing Keep</span></div>
+      </div>
+      <section id="cabinet" aria-label="Game player">
+        <div id="cover">
+          <img class="tower" src="/standing-keep/rime.webp" alt="" />
+          <div class="invitation">
+            <h2>Hold the keep.</h2>
+            <p>Choose a pact. Raise your towers. Hold the road until the Hollow King arrives on wave ten.</p>
+            <button type="button" id="launch" class="button primary" hidden>Play Marshward</button>
+            <progress id="load-progress" max="100" value="0" aria-label="Game download" hidden></progress>
+            <span id="load-status" role="status"></span>
+            <noscript>Enable JavaScript to play Marshward in your browser.</noscript>
+          </div>
+        </div>
+      </section>
+      <div class="guide">
+        <p><strong>How to play</strong> Choose a blueprint with the mouse or keys 1–3. Select a site to build, then launch the wave. Esc cancels placement.</p>
+        <details><summary>Game credits</summary>
+          <a href="/standing-keep/credits/CREDITS.md">Artwork and contributors</a>
+          <a href="/standing-keep/credits/licenses/Spectral-OFL.txt">Spectral font license</a>
+          <a href="/standing-keep/credits/licenses/Flare-CC-BY-SA-3.0.txt">Flare artwork license</a>
+          <a href="/standing-keep/credits/Godot.txt">Godot Engine licenses</a>
+        </details>
+      </div>
+    </main>
+    <script>
+      import '../scripts/marshward';
+    </script>
+    <style>
+      .arcade { width:min(92%, 1200px, max(800px, calc((100svh - 132px) * 1.579))); margin:clamp(1rem, 3vw, 2.25rem) auto 2rem; }
+      .marquee { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
+      .marquee > div { display:flex; gap:.4rem 1.2rem; align-items:baseline; flex-wrap:wrap; }
+      h1 { margin:0; font:800 clamp(2rem,4vw,3.9rem)/.98 Georgia,serif; letter-spacing:-.06em; }
+      .marquee span, .guide, #fullscreen { font-family:var(--mono); }
+      .marquee span { color:var(--gold); }
+      #fullscreen { background:transparent; border:1px solid var(--line); color:var(--paper); border-radius:3px; padding:.7rem; }
+      #cabinet { position:relative; overflow:hidden; width:100%; aspect-ratio:1200/760; background:#101e16; border:1px solid #58684b; }
+      #cabinet:fullscreen { border:0; width:100vw; height:100vh; }
+      #cabinet :global(iframe) { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
+      #cover { position:absolute; inset:0; isolation:isolate; display:flex; align-items:flex-end; overflow:hidden; background:linear-gradient(90deg,#0c211bf0 0%,#10251b93 55%,transparent 100%), linear-gradient(0deg,#101e18d9,transparent 60%), url('/standing-keep/weald.webp') center / cover; }
+      .tower { position:absolute; z-index:-1; width:48%; max-height:90%; object-fit:contain; right:3%; bottom:8%; filter:drop-shadow(0 12px 14px #10170d9c); }
+      .invitation { width:min(55%, 34rem); margin:0 0 7% 6%; }
+      h2 { margin:0; font:bold clamp(2rem,6.3vw,6rem)/.93 Georgia,serif; letter-spacing:-.06em; }
+      .invitation p { line-height:1.55; font-size:clamp(1rem,1.4vw,1.2rem); max-width:31ch; }
+      .guide { display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; font-size:.95rem; color:var(--muted); line-height:1.6; }
+      .guide p { max-width:76ch; }
+      .guide strong { display:block; color:var(--paper); }
+      details { flex:none; } summary { cursor:pointer; color:var(--paper); } details a { display:block; text-decoration:underline; }
+      @media(max-width:650px) {
+        .guide { display:block; }.marquee > div { display:block; }.marquee span { display:block; margin-top:.3rem; }
+        body:not(.in-session) #cabinet { min-height:22rem; }
+        .invitation { width:76%; }.tower { width:55%; right:-6%; bottom:22%; }.invitation p { max-width:22ch; }
+      }
+      #cover { z-index:1; }
+      #launch:disabled { opacity:1; cursor:progress; }
+      #load-progress { display:block; width:min(100%, 16rem); height:.35rem; margin-top:.75rem; accent-color:var(--gold); }
+      #load-status { display:block; max-width:36ch; margin-top:.5rem; }
+      #launch:disabled ~ #load-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      body.in-session { display:grid; height:100vh; height:100dvh; min-height:0; grid-template-rows:auto minmax(0,1fr); }
+      .in-session header .mast { width:calc(100% - 1.5rem); min-height:44px; gap:.75rem; flex-wrap:nowrap; padding:0; }
+      .in-session .wordmark { font-size:1.15rem; }
+      .in-session .mark { width:22px; height:22px; }
+      .in-session nav { display:flex; gap:1rem; }
+      .in-session nav a, .in-session #fullscreen { font-size:.875rem; }
+      .in-session #fullscreen { min-height:36px; padding:.35rem .65rem; }
+      .in-session .marquee { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      .in-session .guide { display:none; }
+      .in-session .arcade { display:grid; width:100%; height:100%; min-height:0; margin:0; container-type:size; place-items:center; }
+      .in-session #cabinet { width:min(100%, calc(100cqh * 1200 / 760)); max-height:100%; min-height:0; }
+      .in-session #cabinet:fullscreen { width:100%; height:100%; max-height:none; }
+      @media(max-width:460px) {
+        .in-session .wordmark { font-size:0; }
+        .in-session nav { gap:.5rem; }
+        .in-session .invitation { width:90%; margin:0 5% 4%; }
+        .in-session .invitation p { display:none; }
+        .in-session h2 { margin-bottom:.6rem; }
+      }
+    </style>
+  </body>
+</html>

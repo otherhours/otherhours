@@ -26,8 +26,9 @@ export const panels = {
   marshward: {
     category: "Workbench / game",
     title: "Marshward",
+    dialogTitle: "Watchtower bell",
     description:
-      "A tower defense experiment about holding a little piece of marshland. Try a pocket-sized shift at the watchtower. Wait for the scout, then ring the bell at the gate. Take each turn at your own pace, or switch on the clock before you start.",
+      "Wait for the scout to reach the gate, then ring the bell. Take your turns at your own pace or play against the clock.",
     button: "Start watch",
     items: ["The gate is quiet. The bell is yours."],
   },
@@ -47,6 +48,6 @@ export const panels = {
 
 export const projects = [
   { id: "openband", color: "day", caption: "Tune through your morning news." },
-  { id: "marshward", color: "marsh", caption: "A tower defense experiment" },
+  { id: "marshward", color: "marsh", caption: "A tower defense deckbuilder." },
   { id: "fable", color: "fable", caption: "A notebook from the archive" },
 ];

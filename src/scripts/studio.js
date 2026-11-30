@@ -24,7 +24,7 @@ function openPanel(id, control) {
   page = 0;
   watchStep = -1;
   document.querySelector("#category").textContent = current.category;
-  title.textContent = current.title;
+  title.textContent = current.dialogTitle || current.title;
   document.querySelector("#description").textContent = current.description;
   document.querySelector("#pace-control").hidden = id !== "marshward";
   timed.checked = false;
@@ -95,6 +95,7 @@ dialog.addEventListener("keydown", (event) => {
 });
 if (typeof dialog.showModal === "function") {
   for (const link of document.querySelectorAll("[data-panel]")) {
+    link.hidden = false;
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
