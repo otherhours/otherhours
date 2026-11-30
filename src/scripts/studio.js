@@ -27,6 +27,7 @@ function openPanel(id, control) {
   title.textContent = current.title;
   document.querySelector("#description").textContent = current.description;
   document.querySelector("#pace-control").hidden = id !== "marshward";
+  document.querySelector("#play-keep").hidden = id !== "marshward";
   timed.checked = false;
   timed.disabled = false;
   advance.hidden = true;

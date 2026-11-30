@@ -2,7 +2,7 @@
 import { panels } from '../data/projects.js';
 import '../styles/site.css';
 export function getStaticPaths() {
-  return Object.entries(panels).map(([project, panel]) => ({params: {project}, props: {panel}}));
+  return Object.entries(panels).filter(([project]) => project !== 'marshward').map(([project, panel]) => ({params: {project}, props: {panel}}));
 }
 const {panel} = Astro.props;
 ---
@@ -21,7 +21,6 @@ const {panel} = Astro.props;
       <p>{panel.description}</p>
       {panel.sourceUrl && <p><a href={panel.sourceUrl}>View source on GitLab</a></p>}
       {panel.items.map(item => <p class="try">{item}</p>)}
-      {Astro.params.project === 'marshward' && <p>The interactive watchtower game needs JavaScript.</p>}
     </main>
   </body>
 </html>
