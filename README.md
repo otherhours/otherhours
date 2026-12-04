@@ -28,3 +28,7 @@ npm run test:a11y
 ```
 
 The browser suite checks the homepage and dialogs with axe, keyboard focus and return, small-screen overflow, the untimed watchtower game, and navigation with JavaScript turned off. Try the site with a screen reader and text zoom as part of a release review.
+
+## License
+
+Otherhours publishes the original site code under the [MIT License](LICENSE). The embedded Marshward game includes Godot, Flare artwork, and the Spectral font. See the [asset credits](public/standing-keep/credits/CREDITS.md), [Godot notice](public/standing-keep/credits/Godot.txt), and [bundled license texts](public/standing-keep/credits/licenses/) for their respective terms.
