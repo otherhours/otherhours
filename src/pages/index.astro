@@ -51,6 +51,7 @@ import { projects } from '../data/projects.js';
       <section id="workbench" tabindex="-1" class="wrap work" aria-labelledby="work-title">
         <div class="section-heading"><h2 id="work-title">The workbench<span>.</span></h2><span class="meta">[ Selected projects ]</span></div>
         <div class="cards">{projects.map(project => <ProjectCard project={project} />)}</div>
+        <p><a class="button secondary" href="https://otherhours-primer.pages.dev/">Explore the Primer design catalog</a></p>
       </section>
     </main>
     <footer class="wrap"><a class="wordmark" href="#top" aria-label="Otherhours, back to top"><img class="mark" src="./crt-mark.svg" alt="" width="32" height="32">otherhours</a><span class="meta">Made after hours by Hugo</span></footer>
