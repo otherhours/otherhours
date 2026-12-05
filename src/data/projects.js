@@ -49,5 +49,5 @@ export const panels = {
 export const projects = [
   { id: "openband", color: "day", caption: "Tune through your morning news." },
   { id: "marshward", color: "marsh", caption: "A tower defense deckbuilder." },
-  { id: "fable", color: "fable", caption: "A notebook from the archive" },
+  { id: "primer", title: "Primer", color: "primer", caption: "A design system for thoughtful software.", url: "https://otherhours-primer.pages.dev/" },
 ];

@@ -106,7 +106,7 @@ if (typeof dialog.showModal === "function") {
   }
   lucky.hidden = false;
   lucky.addEventListener("click", () => {
-    if (!deck.length) deck = projects.map((project) => project.id);
+    if (!deck.length) deck = projects.filter((project) => !project.url).map((project) => project.id);
     const [id] = deck.splice(Math.floor(Math.random() * deck.length), 1);
     openPanel(id, lucky);
   });

@@ -319,9 +319,9 @@ nav :hover,
     sans-serif;
   letter-spacing: -0.085em;
 }
-.fable strong {
+.primer strong {
   font:
-    italic 500 clamp(2.5rem, 4.55vw, 5.2rem)/0.9 Georgia,
+    700 clamp(2.5rem, 4.55vw, 5.2rem)/0.9 Georgia,
     serif;
   letter-spacing: -0.09em;
 }
@@ -668,8 +668,15 @@ dialog {
 .marsh {
   background: #97ae7e;
 }
-.fable {
-  background: #b5a2ba;
+.primer {
+  background: #f2bf79;
+}
+.primer img {
+  position: absolute;
+  width: 45%;
+  height: auto;
+  right: 8%;
+  top: 12%;
 }
 .marsh strong {
   text-transform: uppercase;

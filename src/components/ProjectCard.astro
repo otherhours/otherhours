@@ -1,17 +1,17 @@
 ---
 import { panels } from '../data/projects.js';
 const { project } = Astro.props;
-const title = panels[project.id].title;
+const title = project.title ?? panels[project.id].title;
 const playable = project.id === 'marshward';
 ---
 <article class="card">
   <div class:list={['cover', project.color]} aria-hidden="true">
-    <canvas data-art={project.id} width="720" height="420"></canvas>
+    {project.url ? <img src="/primer-mark.svg" alt="" width="128" height="128"> : <canvas data-art={project.id} width="720" height="420"></canvas>}
     <strong>{title}</strong>
   </div>
   <div class="card-title">
-    <h3><a href={playable ? '/marshward/?play=1' : `./${project.id}/`} data-panel={playable ? undefined : project.id} aria-describedby={`caption-${project.id}`}>{playable ? 'Play Marshward' : title}</a></h3>
-    <span aria-hidden="true">{playable ? "▶" : "＋"}</span>
+    <h3><a href={project.url ?? (playable ? '/marshward/?play=1' : `./${project.id}/`)} data-panel={playable || project.url ? undefined : project.id} aria-describedby={`caption-${project.id}`}>{playable ? 'Play Marshward' : title}</a></h3>
+    <span aria-hidden="true">{project.url ? "↗" : playable ? "▶" : "＋"}</span>
   </div>
   <p id={`caption-${project.id}`}>{project.caption}</p>
   {playable && <a class="quick-watch" href="/marshward/" data-panel="marshward" hidden>Take a quick watch</a>}

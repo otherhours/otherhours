@@ -26,7 +26,7 @@ for (const width of [320, 1280]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     await audit(page);
-    for (const name of ["Studio info", "Openband", "Take a quick watch", "Fable"]) {
+    for (const name of ["Studio info", "Openband", "Take a quick watch"]) {
       const trigger = page.getByRole("link", { name, exact: true });
       await trigger.focus();
       await page.keyboard.press("Enter");
@@ -75,7 +75,6 @@ test("Project links and content work without JavaScript", async ({
   for (const [name, slug] of [
     ["Openband", "openband"],
     ["Play Marshward", "marshward"],
-    ["Fable", "fable"],
     ["Studio info", "studio"],
   ]) {
     await page.goto("/");
@@ -88,4 +87,18 @@ test("Project links and content work without JavaScript", async ({
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
   await page.close();
+});
+
+test("Primer links directly to the catalog and Fable remains archived", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Primer", exact: true }))
+    .toHaveAttribute("href", "https://otherhours-primer.pages.dev/");
+  await expect(page.locator('a[href="https://otherhours-primer.pages.dev/"]')).toHaveCount(1);
+  for (let i = 0; i < 4; i++) {
+    await page.getByRole("button", { name: "Surprise me" }).click();
+    await expect(page.getByRole("dialog").getByRole("heading")).toHaveText(/Openband|Watchtower bell/);
+    await page.keyboard.press("Escape");
+  }
+  await page.goto("/fable/");
+  await expect(page.getByRole("heading", { name: "Fable" })).toBeVisible();
 });
