@@ -18,7 +18,11 @@ npm run build
 npm run preview
 ```
 
-Production is hosted at https://otherhours.pages.dev. The Pages project uses Direct Upload. To release a new version, build the GitLab `main` branch and upload the contents of `dist/` to the `otherhours` Pages project. A GitLab push by itself does not publish a release.
+## Production deployment
+
+GitLab CI builds the site and stores `dist/` as an artifact. After a merge to protected `main`, the `deploy-pages` job publishes that artifact to [Otherhours on Cloudflare Pages](https://otherhours.pages.dev/) and records the Git commit on the deployment. Retry the GitLab job to recover a failed upload.
+
+Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as protected GitLab CI/CD variables available to the `production` environment. Mask the token. Use the Cloudflare dashboard only to create the token with Pages Edit access for the hosting account.
 
 ## Accessibility checks
 
