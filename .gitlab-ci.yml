@@ -32,6 +32,7 @@ checks:
   timeout: 20 minutes
   script:
     - npm ci
+    - npm run test:deps
     - npm run build
     - npx --no-install playwright install --with-deps chromium --only-shell
     - npx --no-install playwright test

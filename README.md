@@ -4,7 +4,7 @@ A static Astro site for Hugo’s after-hours software workshop. Astro renders th
 
 ## Run locally
 
-Use Node 22.12 or newer and npm.
+Use Node 24 and npm to match CI. Install development dependencies and allow npm to reach the npm registry and `codeload.github.com`. If you disable lifecycle scripts, run `npm run prepare` after installation.
 
 ```sh
 npm ci
@@ -17,6 +17,12 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+### Build dependencies
+
+The static build uses Primer’s temporary upstream fixes for [jsdiff](https://github.com/kpdecker/jsdiff/commit/a2919b09726117d5a69bb9151704ad02f6e637d1) and [picomatch](https://github.com/micromatch/picomatch/commit/838c9d791cbd0e7c92e858f71ae38f6597416c09). The source archives keep their original version numbers. Review the commit URLs and SHA-512 integrity values in the lockfile. The `prepare` script compiles both Node entry points for jsdiff with TypeScript. These tools stay in the build environment.
+
+When patched npm releases are available, replace the corresponding pins and update the lockfile checks. Remove the prepare script and TypeScript dependency once jsdiff ships the compiled fix. Retire the SVGO overrides when its own dependencies resolve to patched CSS selectors and DOM utilities. Run `npm ci`, `npm ls --all`, `npm audit`, `npm run test:deps` and `npm run test:a11y` after each change.
 
 ## Primer Web Components
 
