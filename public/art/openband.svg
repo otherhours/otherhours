@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 380" fill="#102f25">
+  <title>The Daily, a folded newspaper with a mountain sunrise on the front page</title>
+  <defs>
+    <pattern id="screen" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0h6v6H0z" fill="#f6cc56"/>
+      <circle cx="1.5" cy="1.5" r="1.2"/><circle cx="4.5" cy="4.5" r="1.2"/>
+    </pattern>
+    <path id="spark" d="M0-23C2-6 5-3 19 0 5 2 2 6 0 23-2 6-5 3-19 0-5-3-2-6 0-23Z"/>
+    <path id="column" d="M0 0h61M0 8h56M0 16h61M0 24h61M0 32h52M0 40h61M0 48h35" fill="none" stroke="#102f25" stroke-width="3.5"/>
+  </defs>
+  <path d="M0 0h720v380H0z" fill="#f6cc56"/>
+  <use xlink:href="#spark" transform="translate(135 75) scale(1.35)"/>
+  <use xlink:href="#spark" transform="translate(169 51) scale(.53)" fill="#fff3cd"/>
+  <use xlink:href="#spark" transform="translate(612 248)"/>
+  <use xlink:href="#spark" transform="translate(578 278) scale(.55)" fill="#fff3cd"/>
+  <g fill="none" stroke="#102f25" stroke-linecap="round">
+    <path d="M570 61q24 7 31 32m-27-53q37 8 48 47m-36-67q45 12 57 59" stroke-width="6"/>
+    <path d="m56 223 93-21m-48 31 38-9m-18-36 20-5m425 138 78-17m-68-1 27-6" stroke-width="4"/>
+  </g>
+  <g transform="translate(355 178) rotate(-12) skewX(-7) scale(1.06 1) translate(-170 -112)">
+    <!-- Curl at the fold and edges of the sheets below it. -->
+    <path d="M4 16h344q25 0 25 28v181q1 23-25 23H24L4 224Z"/>
+    <g stroke="#102f25" stroke-linejoin="round">
+      <path d="M252 0h90q19 0 19 23v191q0 18-16 18H14L1 220Z" fill="url(#screen)" stroke-width="6"/>
+      <path d="M355 31v179q0 15-14 15H14" stroke-width="3" fill="none"/>
+      <path d="M347 23v184q0 10-9 10" stroke-width="4" fill="none"/>
+      <path d="M-6 1Q-13 111-4 212q1 20 17 20h331q-12-4-12-20V14q0-12 10-14Z" fill="#fff3cd" stroke-width="6"/>
+      <path d="M-4 212q3 5 15 5h321m-338-10q6 3 18 3h320m-338-6h338" stroke-width="3" fill="none"/>
+      <path d="M9 15h306M9 65h306" stroke-width="4"/>
+      <path d="M9 72h306" stroke-width="2"/>
+    </g>
+    <text x="162" y="53" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="40" letter-spacing="-1.5">The Daily</text>
+    <g stroke="#102f25" fill="none" stroke-width="3">
+      <circle cx="32" cy="40" r="14"/>
+      <ellipse cx="32" cy="40" rx="6" ry="14"/>
+      <path d="M18 40h28M272 32h40m-40 8h40m-40 8h25"/>
+    </g>
+    <!-- The morning edition. -->
+    <path d="M11 83h150v89H11z" fill="#f6cc56"/>
+    <circle cx="112" cy="117" r="24" fill="#fff3cd"/>
+    <path d="m10 127 24-18 39 27 30-10 21 11 17-20 20 8v47H10z" fill="url(#screen)"/>
+    <path d="m11 159 64-55 37 37 18-15 31 26v20H11z"/>
+    <path d="m75 110-24 34 16-8 6 5 6-14 13 6z" fill="#fff3cd"/>
+    <path d="M11 83h150v89H11z" stroke="#102f25" stroke-width="4" fill="none"/>
+    <path d="M9 180h154v4H9zm0 8h100v4H9zm168-105h138v13H177zm0 20h104v11H177z"/>
+    <use xlink:href="#column" x="177" y="126"/>
+    <use xlink:href="#column" x="254" y="126"/>
+    <path d="M177 181h61v4h-61zm77 0h61v4h-61zM177 189h37v3h-37zm77 0h28v3h-28z"/>
+  </g>
+</svg>

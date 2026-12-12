@@ -1,63 +1,84 @@
 ---
-import '../styles/site.css';
+import Site from '../components/Site.astro';
+import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StudioDialog from '../components/StudioDialog.astro';
 import { projects } from '../data/projects.js';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#0c291e">
-    <meta name="description" content="Hugo’s independent software studio for side projects, small experiments, and one-more-commit evenings.">
-    <title>otherhours — Independent software studio</title>
-    <link rel="icon" href="./crt-mark.svg">
-  </head>
-  <body>
-    <a class="skip-link" href="#top">Skip to main content</a>
-    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
-      <defs>
-        <filter id="heritage-inks" color-interpolation-filters="sRGB">
-          <!-- Map the poster’s dark, cream, and orange inks to green, cream, and gold. -->
-          <feColorMatrix type="matrix" values="1.109242 -0.122397 0 0 -0.077741
-                                               0.713622  0.142852 0 0  0.054426
-                                              -0.112876  0.948457 0 0  0.020229
-                                               0         0        0 1  0" />
-        </filter>
-      </defs>
-    </svg>
-    <header>
-      <div class="wrap mast">
-        <a href="#top" class="wordmark" aria-label="Otherhours home"><img class="mark" src="./crt-mark.svg" alt="" width="32" height="32">otherhours</a>
-        <nav aria-label="Main"><a href="#workbench">Workbench</a><a href="./studio/" data-panel="studio">Studio info</a></nav>
-        <div class="time" hidden><i class="clock" aria-hidden="true"></i><span class="sr-only">Studio time on arrival, Eastern Time: </span><time id="time"></time><span aria-hidden="true"> ET</span></div>
-      </div>
-    </header>
-    <main id="top" tabindex="-1">
-      <section class="hero wrap" aria-labelledby="headline">
+<Site title="otherhours — Independent software studio"
+  description="Hugo’s one-person workshop for software, games, and experiments made after hours.">
+  <main id="top" tabindex="-1">
+    <section class="poster" aria-labelledby="headline">
+      <div class="wrap hero">
         <div class="intro">
-          <p class="eyebrow"><span class="lamp" aria-hidden="true"></span>Independent software studio</p>
-          <h1 id="headline">Off the clock.<br><em>On the tools.</em></h1>
+          <p class="eyebrow studio-label">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 17h22M6 16a6 6 0 0 1 12 0M12 2v5M2 6l3.5 3.5M22 6l-3.5 3.5M5 21h14"/>
+            </svg>
+            Independent software studio
+          </p>
+          <h1 id="headline">Off the clock.<br/><em>On the tools.</em></h1>
           <p class="lead">A one-person workshop for software, games, and curious little things made after hours.</p>
-          <div class="actions">
-            <a class="button primary" href="#workbench">Explore the work</a>
-            <button class="lucky" id="lucky" type="button" aria-haspopup="dialog" hidden><span class="dice" aria-hidden="true">⚄</span> Surprise me</button>
+          <div class="primer-toolbar actions">
+            <a class="primer-button gold" href="#workbench">Explore the work <Icon name="down" /></a>
+            <StudioDialog />
           </div>
         </div>
-        <div class="art"><img src="./night-computer.jpg" width="1536" height="1024" alt="A smiling halftone desktop computer orbiting a gold sun."></div>
-      </section>
-      <div class="tape" aria-hidden="true"><div>{Array.from({length: 2}, () => ['SOFTWARE','SIDE QUESTS','EXPERIMENTS','INTERNET OBJECTS'].map(word => <>{word}<b>//</b></>))}</div></div>
-      <section id="workbench" tabindex="-1" class="wrap work" aria-labelledby="work-title">
-        <div class="section-heading"><h2 id="work-title">The workbench<span>.</span></h2><span class="meta">[ Selected projects ]</span></div>
-        <div class="cards">{projects.map(project => <ProjectCard project={project} />)}</div>
-      </section>
-    </main>
-    <footer class="wrap"><a class="wordmark" href="#top" aria-label="Otherhours, back to top"><img class="mark" src="./crt-mark.svg" alt="" width="32" height="32">otherhours</a><span class="meta">Made after hours by Hugo</span></footer>
-    <StudioDialog />
-    <script>
-      import '../scripts/studio.js';
-      import '../scripts/covers.js';
-    </script>
-  </body>
-</html>
+        <div class="art">
+          <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+            <defs>
+              <filter id="heritage-inks" color-interpolation-filters="sRGB">
+                <!-- Map the poster’s three inks to the studio palette. Fade the dark JPEG paper
+                     into the page color so compression and color profiles cannot expose a frame. -->
+                <feColorMatrix type="matrix" values="1.109242 -0.122397 0 0 -0.077741
+                                                     0.713622  0.142852 0 0  0.054426
+                                                    -0.112876  0.948457 0 0  0.020229
+                                                     4         0        0 0 -0.62"/>
+              </filter>
+            </defs>
+          </svg>
+          <img src="/night-computer.jpg" width="1536" height="1024" fetchpriority="high"
+            alt="A smiling halftone computer orbiting a golden sun." />
+        </div>
+      </div>
+    </section>
+    <section id="workbench" tabindex="-1" class="wrap work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">The workbench</h2>
+        <div class="view-choices" role="group" aria-label="Workbench layout" hidden>
+          {(['grid', 'list'] as const).map(view => (
+            <button type="button" class="primer-button primer-button-ghost icon-button"
+              title={view === 'grid' ? 'Grid view' : 'List view'}
+              aria-label={view === 'grid' ? 'Grid view' : 'List view'}
+              data-layout={view} aria-pressed={String(view === 'grid')}>
+              <Icon name={view} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="cards" data-view="grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+    </section>
+  </main>
+  <script>
+    const cards = document.querySelector<HTMLElement>('.cards')!;
+    const group = document.querySelector<HTMLElement>('.view-choices')!;
+    const buttons = group.querySelectorAll<HTMLButtonElement>('[data-layout]');
+    function setView(view: string) {
+      cards.dataset.view = view;
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.layout === view));
+      }
+    }
+    try {
+      if (localStorage.getItem('otherhours:view') === 'list') setView('list');
+    } catch {}
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const view = button.dataset.layout!;
+        setView(view);
+        try { localStorage.setItem('otherhours:view', view); } catch {}
+      });
+    }
+    group.hidden = false;
+  </script>
+</Site>
