@@ -15,7 +15,8 @@ export const panels = {
     title: "Openband",
     sourceUrl: "https://gitlab.com/otherhours/openband",
     description:
-      "The Daily Dial gathers your morning news into one edition. Tune through the headlines, open a story, or compare how different sources cover it. Here’s a sample from the fictional Otherhours Gazette.",
+      "Openband puts your news and videos in one daily edition. Compare coverage, read a story, or watch a new upload. Sample headlines come from the fictional Otherhours Gazette.",
+    demoUrl: "https://openband.pages.dev/app?demo=1",
     button: "Next headline",
     items: [
       "OTHERHOURS GAZETTE · FRONT PAGE\nLocal developer opens one more tab. Structural engineers called in.",
@@ -47,7 +48,13 @@ export const panels = {
 };
 
 export const projects = [
-  { id: "openband", color: "day", caption: "Tune through your morning news." },
-  { id: "marshward", color: "marsh", caption: "A tower defense deckbuilder." },
-  { id: "primer", title: "Primer", color: "primer", caption: "A design system for thoughtful software.", url: "https://otherhours-primer.pages.dev/" },
+  { id: "openband", kind: "App", caption: "A daily edition of your news and videos." },
+  { id: "marshward", kind: "Game", caption: "A tower defense deckbuilder for the browser." },
+  {
+    id: "primer",
+    title: "Primer",
+    kind: "Design system",
+    caption: "The building blocks behind Otherhours.",
+    url: "https://otherhours.gitlab.io/primer/",
+  },
 ];

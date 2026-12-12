@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 380">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" fill="#102f25">
+      <circle cx="1.5" cy="1.5" r="1.25"/><circle cx="4.5" cy="4.5" r="1.25"/>
+    </pattern>
+    <path id="fir" d="m0-91-12 33 6-2-12 25 8-3-14 27 21-5v16h6v-16l21 5-14-27 8 3L6-60l6 2Z"/>
+    <g id="grove">
+      <use xlink:href="#fir" transform="scale(.7)"/>
+      <use xlink:href="#fir" transform="translate(27)"/>
+      <use xlink:href="#fir" transform="translate(51) scale(.52)"/>
+      <use xlink:href="#fir" transform="translate(66) scale(.78)"/>
+      <use xlink:href="#fir" transform="translate(85) scale(.47)"/>
+    </g>
+    <path id="window" d="M0 0v-18q5-12 10 0V0Z" fill="#102f25" stroke="none"/>
+    <g id="spire" stroke-width="4" stroke-linejoin="round">
+      <path d="M-29 52h58v138h-58z" fill="#fff3cd"/>
+      <path d="M4 55h25v131H4Z" fill="url(#dots)" stroke="none"/>
+      <path d="M-29 58h58v26l-54-12v118h-5zM17 66h12v114H17Z"/>
+      <path d="M-39 65 0 0l39 65z"/>
+      <path d="m-31 59 27-46-16 46zM-7 51l3-9h9l-2 3h-6l-2 6zM6 57l2-3h9l2 3Z" fill="#a8cdaf" stroke="none"/>
+      <use xlink:href="#window" x="-12" y="104"/>
+      <path d="M-26 84h7m7 36h12M4 89h7M-23 134h8" stroke-width="3"/>
+    </g>
+    <g id="watch" stroke-width="4" stroke-linejoin="round">
+      <path d="M-33 30h66v100h-66z" fill="#fff3cd"/>
+      <path d="M-1 30h32v97H-1z" stroke="none" fill="url(#dots)"/>
+      <path d="M-31 28h62v97H20V53l-51-12Z"/>
+      <path d="M-42 0h16v12h13V0H4v12h13V0h20v27l-6 7h-64l-9-9z" fill="#fff3cd"/>
+      <path d="M18 3h17v22l-5 7H6v-8h12Z"/>
+      <path d="M-42 25h67m-44 70h16m-25-6h15m14-32h10m-1 47h10" stroke-width="3"/>
+      <use xlink:href="#window" x="-19" y="81"/>
+    </g>
+  </defs>
+  <path fill="#a8cdaf" d="M0 0h720v380H0z"/>
+  <circle fill="#f6cc56" cx="277" cy="167" r="139"/>
+  <g fill="#fff3cd">
+    <path d="M0 90h41a23 23 0 0 1 26-18c14-39 69-32 75 7 14-8 32-4 36 11h40q13 0 13 7H0zm130 14h55v3h-55zm-95 8h68v4H35z"/>
+    <path d="M462 160h47q5-22 34-17c2-20 22-32 41-22 10-48 77-54 96-5q22-11 40 4v47H449q0-7 13-7m131 15h68v3h-68zM80 196h17q4-13 24-11c15-35 51-24 54 0 19-4 22 7 24 11h36v6H67q0-6 13-6Z"/>
+  </g>
+  <g fill="#102f25">
+    <path d="M484 58q20-4 31 7 9-18 32-15-22 7-29 25l-6 1q-9-13-28-18m66 27q14-8 24-4 4-11 18-15-11 9-13 21l-4 2q-10-6-25-4M97 138q18 1 21 8 10-9 24-7-16 4-22 15h-4q-6-10-19-16"/>
+    <path fill="url(#dots)" d="M0 165 35 185l19-9 56 46 40-9 67 39 305-34 41-26 29 13 70-41 58 18v198H0z"/>
+    <path fill="#a8cdaf" d="m0 219 63 7 121 39 61-6 243-12 232-49v182H0z"/>
+    <g opacity=".58">
+      <path d="m0 219 64 10 120 39 61-6 243-12 232-49v179H0z"/>
+      <use xlink:href="#grove" transform="translate(0 237) scale(.6 .48)"/>
+      <use xlink:href="#grove" transform="translate(48 247) scale(.54 .35)"/>
+      <use xlink:href="#grove" transform="translate(94 263) scale(.64 .44)"/>
+      <use xlink:href="#grove" transform="translate(143 276) scale(.75 .35)"/>
+      <use xlink:href="#grove" transform="translate(523 250) scale(.65 .31)"/>
+      <use xlink:href="#grove" transform="translate(572 237) scale(.68 .46)"/>
+      <use xlink:href="#grove" transform="translate(624 223) scale(.61 .36)"/>
+      <use xlink:href="#grove" transform="translate(666 218) scale(.72 .56)"/>
+    </g>
+    <g stroke="#102f25">
+      <path stroke-width="4" d="M350 66V12"/>
+      <path stroke-width="4" fill="#f6cc56" d="M350 19c29-13 53 16 84 2l-20 17 16 8c-31 9-50-15-80-2Z"/>
+      <circle cx="350" cy="13" r="4"/>
+      <use xlink:href="#spire" transform="translate(258 81) scale(.9)"/>
+      <use xlink:href="#spire" transform="translate(448 77) scale(1.03)"/>
+      <use xlink:href="#spire" transform="translate(350 50) scale(1.13)"/>
+      <path d="M280 175h15v12h16v-12h15v12h15v-12h18v12h15v-12h15v12h16v-12h15v87H280Z" stroke-width="4" fill="#fff3cd"/>
+      <path d="M282 195h138v68H282Z" fill="#a8cdaf"/>
+      <path d="M282 193h138v8H282Z"/>
+      <use xlink:href="#watch" x="222" y="184"/>
+      <use xlink:href="#watch" x="498" y="178"/>
+      <path d="M256 225h17v-12h16v12h19v-12h17v12h81v-12h18v12h18v-12h16v12h8v77H256Z" stroke-width="4" fill="#fff3cd"/>
+      <path d="M256 238h208v12H256zM256 269h208v28H256z" stroke="none" fill="url(#dots)"/>
+      <path d="M257 235h208v5H257zM268 255h10v12h-10zm172 0h10v12h-10Z"/>
+      <path d="M303 211h20v11h13v-11h18v11h13v-11h18v11h13v-11h21v87H303Z" stroke-width="5" fill="#fff3cd"/>
+      <path d="M400 213h18v80h-18zM305 233h114v10l-114-6zm8 18h11v3h-11zm76 9h9v3h-9z"/>
+      <path d="M330 299v-20a30 30 0 0 1 60 0v20Z" fill="url(#dots)" stroke-width="4"/>
+      <path d="M338 300v-20a22 22 0 0 1 44 0v20Z"/>
+      <path d="M345 272h30m-25-5v12m10-17v17m10-12v12" stroke="#f6cc56" stroke-width="3"/>
+    </g>
+    <path d="m0 310 86-4 43 8 26-8 26-15 57 3 57-7 52 6h40l34-4 67 2 42-11 23 19 35 17 55-17 77-6v87H0Z"/>
+    <path fill="#a8cdaf" d="m108 380 63-66 45-12-37 32 54-24 61-16 59 3 67-3 67 5 81 54-56-19 34 46Z"/>
+    <path fill="url(#dots)" d="M120 380 242 320l60-19 22 32 122 2 38-13 100 58Z"/>
+    <path d="m26 380 170-60-43 37 127-43-55 46 64-11-19 31zm394 0 84-16-39-28 56 8-58-41 112 35 122 42Z"/>
+    <path fill="#fff3cd" d="M353 292c-9 11-62 9-62 20 0 15 133 14 128 28-3 9-123 18-143 40h117c24-20 74-23 67-42-6-18-126-22-132-28-4-5 42-12 39-18Z"/>
+    <use xlink:href="#grove" transform="translate(-20 332) scale(1.65 1.97)"/>
+    <use xlink:href="#grove" transform="translate(97 340) scale(.93 1.08)"/>
+    <use xlink:href="#grove" transform="translate(721 322) scale(-1.7 1.93)"/>
+    <use xlink:href="#grove" transform="translate(610 351) scale(-1.1 1.1)"/>
+  </g>
+</svg>

@@ -1,22 +1,26 @@
 ---
+import Icon from './Icon.astro';
 import { panels } from '../data/projects.js';
 const { project } = Astro.props;
 const title = project.title ?? panels[project.id].title;
 const playable = project.id === 'marshward';
+const href = project.url ?? (playable ? '/marshward/?play=1' : `/${project.id}/`);
 ---
-<article class="card">
-  <div class:list={['cover', project.color]} aria-hidden="true">
-    {project.url ? <img src="/primer-mark.svg" alt="" width="128" height="128"> : <canvas data-art={project.id} width="720" height="420"></canvas>}
-    <strong>{title}</strong>
+<article class="project">
+  <div class="cover">
+    <img src={`/art/${project.id}.svg`} width="720" height="380" alt="" />
   </div>
-  <div class="card-title">
-    <h3><a href={project.url ?? (playable ? '/marshward/?play=1' : `./${project.id}/`)} data-panel={playable || project.url ? undefined : project.id} aria-describedby={`caption-${project.id}`}>{playable ? 'Play Marshward' : title}</a></h3>
-    <span aria-hidden="true">{project.url ? "↗" : playable ? "▶" : "＋"}</span>
+  <div class="project-copy">
+    <div class="project-title">
+      <h3>
+        <a href={href} data-panel={playable || project.url ? undefined : project.id} aria-describedby={`caption-${project.id}`}>
+          {playable && <span class="sr-only">Play </span>}{title}
+        </a>
+      </h3>
+      <span class="category">{project.kind}</span>
+    </div>
+    <p class="primer-subdued" id={`caption-${project.id}`}>{project.caption}</p>
+    {playable && <a class="quick-watch" href="/marshward/" data-panel="marshward" hidden>Take a quick watch</a>}
   </div>
-  <p id={`caption-${project.id}`}>{project.caption}</p>
-  {playable && <a class="quick-watch" href="/marshward/" data-panel="marshward" hidden>Take a quick watch</a>}
+  <Icon name={project.url ? 'external' : playable ? 'play' : 'right'} size={20} />
 </article>
-<style>
-  .quick-watch { position:relative; z-index:1; display:inline-flex; align-items:center; min-height:44px; color:var(--muted); font:.875rem var(--mono); text-decoration:underline; text-underline-offset:.25em; }
-  .quick-watch:hover { color:var(--gold); }
-</style>

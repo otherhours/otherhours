@@ -8,19 +8,19 @@ const sourceLink = document.querySelector("#source-link");
 const advance = document.querySelector("#advance");
 const timed = document.querySelector("#timed");
 const lucky = document.querySelector("#lucky");
-const close = document.querySelector("#close");
+const demoLink = document.querySelector("#demo-link");
 const steps = [
   "Movement beyond the reeds…",
   "The scout reaches the footbridge…",
   "Footsteps on the causeway…",
   "At the gate. Ring the bell!",
 ];
-let opener, current, roundTimer, page, watchStep;
+let current, roundTimer, page, watchStep;
 let deck = [];
 
-function openPanel(id, control) {
+function preparePanel(id) {
+  clearInterval(roundTimer);
   current = panels[id];
-  opener = control;
   page = 0;
   watchStep = -1;
   document.querySelector("#category").textContent = current.category;
@@ -35,8 +35,9 @@ function openPanel(id, control) {
   sourceLink.hidden = !current.sourceUrl;
   if (current.sourceUrl) sourceLink.href = current.sourceUrl;
   else sourceLink.removeAttribute("href");
-  dialog.showModal();
-  title.focus();
+  demoLink.hidden = !current.demoUrl;
+  if (current.demoUrl) demoLink.href = current.demoUrl;
+  else demoLink.removeAttribute("href");
 }
 function finishWatch(message) {
   clearInterval(roundTimer);
@@ -74,50 +75,33 @@ action.addEventListener("click", () => {
     if (timed.checked) roundTimer = setInterval(nextStep, 1300);
   }
 });
-close.addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
 dialog.addEventListener("close", () => {
-  clearInterval(roundTimer);
-  opener?.focus();
+  if (!dialog.open) clearInterval(roundTimer);
 });
-dialog.addEventListener("keydown", (event) => {
-  if (event.key !== "Tab") return;
-  const last = advance.hidden ? action : advance;
-  if (event.shiftKey && document.activeElement === close) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    close.focus();
-  }
-});
-if (typeof dialog.showModal === "function") {
+
+if (typeof dialog.showModal === "function" && customElements.get("primer-dialog")) {
+  // Primer opens the direct trigger on click. Populate the shared panel first.
+  lucky.addEventListener("click", () => {
+    if (!deck.length) {
+      deck = projects.filter(project => !project.url).map(project => project.id);
+    }
+    const [draw] = crypto.getRandomValues(new Uint32Array(1));
+    const [id] = deck.splice(Math.floor((draw / 2 ** 32) * deck.length), 1);
+    preparePanel(id);
+  }, { capture: true });
+  lucky.hidden = false;
+
+  // Secondary openers are real URLs. Keep modified clicks and native navigation.
   for (const link of document.querySelectorAll("[data-panel]")) {
     link.hidden = false;
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
         return;
       event.preventDefault();
-      openPanel(link.dataset.panel, link);
+      preparePanel(link.dataset.panel);
+      link.focus({ preventScroll: true });
+      dialog.showModal();
     });
   }
-  lucky.hidden = false;
-  lucky.addEventListener("click", () => {
-    if (!deck.length) deck = projects.filter((project) => !project.url).map((project) => project.id);
-    const [id] = deck.splice(Math.floor(Math.random() * deck.length), 1);
-    openPanel(id, lucky);
-  });
 }
-const time = document.querySelector("#time");
-const arrival = new Date();
-time.dateTime = arrival.toISOString();
-time.textContent = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/New_York",
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: true,
-}).format(arrival);
-time.parentElement.hidden = false;

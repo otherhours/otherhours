@@ -1,0 +1,130 @@
+---
+import './primer-web/foundation.css';
+import '../styles/site.css';
+import Icon from './Icon.astro';
+
+interface Props { title: string; description: string; arcade?: boolean }
+const { title, description, arcade = false } = Astro.props;
+const home = Astro.url.pathname === '/';
+const appearances = [
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'system', label: 'System', icon: 'system' },
+] as const;
+---
+<!doctype html>
+<html lang="en" data-primer-theme="system" data-primer-accent="green">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c291e" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/crt-mark.svg" />
+    <script is:inline>
+      // Apply the preference before the first paint. Storage is optional.
+      try {
+        const mode = localStorage.getItem('otherhours:theme');
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.primerTheme = mode;
+      } catch {}
+    </script>
+  </head>
+  <body class="primer">
+    <a class="skip-link primer-button" href={arcade ? '#game' : '#top'}>{arcade ? 'Skip to game' : 'Skip to main content'}</a>
+    <header class="masthead">
+      <div class="wrap mast">
+        <a href={home ? '#top' : '/'} class="wordmark" aria-label="Otherhours home">
+          <img class="mark" src="/crt-mark.svg" alt="" width="32" height="32" />otherhours
+        </a>
+        <nav aria-label="Main">
+          {arcade ? (
+            <>
+              <a href="/#workbench">Back to workbench</a>
+              <button class="primer-button primer-button-outline" id="fullscreen" type="button" hidden>Full screen</button>
+            </>
+          ) : (
+            <>
+              <a class="wide" href={home ? '#workbench' : '/#workbench'}>Workbench</a>
+              <a href="/studio/" data-panel={home ? 'studio' : undefined}>Studio info</a>
+              <a class="wide" href="https://gitlab.com/otherhours">GitLab <Icon name="external" size={15} /></a>
+            </>
+          )}
+        </nav>
+        {!arcade && (
+          <div class="studio-time" hidden>
+            <Icon name="clock" size={16} />
+            <span class="sr-only">Studio time, Eastern Time</span>
+            <time id="time"></time>
+          </div>
+        )}
+        <primer-dropdown-menu class="appearance">
+          <button class="primer-button primer-button-ghost icon-button" aria-label="Appearance" title="Appearance" type="button">
+            <Icon name="sun" size={20} /><Icon name="moon" size={20} />
+          </button>
+          <div popover aria-label="Appearance">
+            {appearances.map(({value, label, icon}) => (
+              <button type="button" data-mode={value}>
+                <Icon name={icon} />{label}<Icon name="check" size={16} />
+              </button>
+            ))}
+          </div>
+        </primer-dropdown-menu>
+      </div>
+    </header>
+    <slot />
+    {!arcade && (
+      <footer class="wrap colophon">
+        <div class="byline"><img src="/crt-mark.svg" width="24" height="24" alt="" />Made after hours by Hugo</div>
+        <a class="small-screen-git" href="https://gitlab.com/otherhours">GitLab <Icon name="external" size={14} /></a>
+        <primer-popover>
+          <button type="button" class="primer-button primer-button-ghost" aria-label="Built with Primer">
+            <img src="/primer-mark.svg" alt="" width="20" height="20" />Built with Primer<Icon name="info" size={16} />
+          </button>
+          <div popover aria-label="Built with Primer" class="build-info">
+            <strong>Built with Primer</strong>
+            <p>Astro renders the pages. Primer’s Web Components handle the studio dialog, appearance menu and this popover.</p>
+            <a href="https://otherhours.gitlab.io/primer/guides/web-components/">Web Components guide <Icon name="external" size={15} /></a>
+            <a href="https://gitlab.com/otherhours/otherhours">View site source <Icon name="external" size={15} /></a>
+          </div>
+        </primer-popover>
+        <a class="plain-credit" href="https://otherhours.gitlab.io/primer/guides/web-components/">Built with Primer</a>
+      </footer>
+    )}
+    <script>
+      import './primer-web/dropdown-menu.js';
+      import './primer-web/popover.js';
+
+      const root = document.documentElement;
+      const modes = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+      function markCurrent() {
+        for (const item of modes) {
+          item.setAttribute('aria-current', String(item.dataset.mode === root.dataset.primerTheme));
+        }
+      }
+      markCurrent();
+      for (const item of modes) {
+        item.addEventListener('click', () => {
+          const mode = item.dataset.mode!;
+          root.dataset.primerTheme = mode;
+          markCurrent();
+          try { localStorage.setItem('otherhours:theme', mode); } catch {}
+        });
+      }
+
+      const clock = document.querySelector<HTMLTimeElement>('#time');
+      if (clock) {
+        const format = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true,
+        });
+        const update = () => {
+          const now = new Date();
+          clock.dateTime = now.toISOString();
+          clock.textContent = format.format(now) + ' ET';
+          window.setTimeout(update, 60_000 - Date.now() % 60_000);
+        };
+        update();
+        clock.parentElement!.hidden = false;
+      }
+    </script>
+  </body>
+</html>

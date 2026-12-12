@@ -1,10 +1,13 @@
 import { defineConfig } from "@playwright/test";
+const port = Number(process.env.PLAYWRIGHT_PORT || 4371);
+const baseURL = 'http://127.0.0.1:' + port;
+
 export default defineConfig({
   testDir: "./tests",
-  use: { baseURL: "http://127.0.0.1:4371" },
+  use: { baseURL },
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4371",
-    url: "http://127.0.0.1:4371",
+    command: `npm run preview -- --ignore-lock --host 127.0.0.1 --port ${port}`,
+    url: baseURL,
     reuseExistingServer: false,
   },
 });

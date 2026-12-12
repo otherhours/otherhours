@@ -1,19 +1,32 @@
-<dialog id="panel" aria-labelledby="panel-title" aria-describedby="description">
-  <div class="paper">
-    <div class="dialog-head">
-      <span id="category" class="meta"></span>
-      <button id="close" type="button" aria-label="Close dialog">×</button>
+---
+import Icon from './Icon.astro';
+---
+<primer-dialog>
+  <button id="lucky" class="primer-button primer-button-outline" type="button" hidden>
+    <Icon name="die" size={19} />Surprise me
+  </button>
+  <dialog id="panel" aria-labelledby="panel-title" aria-describedby="description">
+    <div class="dialog-head primer-toolbar">
+      <span id="category" class="eyebrow"></span>
+      <button type="button" class="primer-button primer-button-ghost icon-button" aria-label="Close dialog" data-primer-close>
+        <Icon name="close" size={20} />
+      </button>
     </div>
-    <h2 id="panel-title" tabindex="-1"></h2>
+    <h2 id="panel-title" tabindex="-1" autofocus></h2>
     <p id="description"></p>
     <label id="pace-control" hidden>
-      <input type="checkbox" id="timed"> Play against the clock
+      <input type="checkbox" id="timed" /> Play against the clock
     </label>
-    <div class="try" id="output" role="status" aria-atomic="true"></div>
-    <div class="dialog-actions">
-      <a id="source-link" class="button secondary" hidden>View source on GitLab</a>
-      <button id="action" type="button" class="button primary"></button>
-      <button id="advance" type="button" class="button secondary" hidden>Wait for the scout</button>
+    <div class="sample" id="output" role="status" aria-atomic="true"></div>
+    <div class="primer-toolbar dialog-actions">
+      <a id="source-link" class="primer-button primer-button-ghost" hidden>View source on GitLab</a>
+      <a id="demo-link" class="primer-button primer-button-outline" hidden>Try Openband <Icon name="external" size={15} /></a>
+      <button id="action" type="button" class="primer-button"></button>
+      <button id="advance" type="button" class="primer-button primer-button-outline" hidden>Wait for the scout</button>
     </div>
-  </div>
-</dialog>
+  </dialog>
+</primer-dialog>
+<script>
+  import './primer-web/dialog.js';
+  import '../scripts/studio.js';
+</script>

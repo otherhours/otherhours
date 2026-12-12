@@ -1,26 +1,22 @@
 ---
+import Site from '../components/Site.astro';
+import Icon from '../components/Icon.astro';
 import { panels } from '../data/projects.js';
-import '../styles/site.css';
 export function getStaticPaths() {
   return Object.entries(panels).filter(([project]) => project !== 'marshward').map(([project, panel]) => ({params: {project}, props: {panel}}));
 }
-const {panel} = Astro.props;
+const { panel } = Astro.props;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#0c291e">
-    <title>{panel.title} | otherhours</title><link rel="icon" href="../crt-mark.svg">
-  </head>
-  <body class="detail-page">
-    <main class="paper">
-      <a href="../#workbench">Back to the workbench</a>
-      <p class="meta">{panel.category}</p>
-      <h1>{panel.title}</h1>
-      <p>{panel.description}</p>
-      {panel.sourceUrl && <p><a href={panel.sourceUrl}>View source on GitLab</a></p>}
-      {panel.items.map(item => <p class="try">{item}</p>)}
-    </main>
-  </body>
-</html>
+<Site title={`${panel.title} | otherhours`} description={panel.description}>
+  <main id="top" tabindex="-1" class="wrap detail primer-group">
+    <a class="back" href="/#workbench"><Icon name="back" /> Back to the workbench</a>
+    <p class="eyebrow">{panel.category}</p>
+    <h1>{panel.title}</h1>
+    <p>{panel.description}</p>
+    {panel.sourceUrl && <div class="primer-toolbar">
+      <a class="primer-button" href={panel.demoUrl}>Try Openband <Icon name="external" size={15} /></a>
+      <a class="primer-button primer-button-outline" href={panel.sourceUrl}>View source on GitLab</a>
+    </div>}
+    {panel.items.map(item => <p class="sample">{item}</p>)}
+  </main>
+</Site>
