@@ -85,7 +85,8 @@ if (typeof dialog.showModal === "function" && customElements.get("primer-dialog"
     if (!deck.length) {
       deck = projects.filter(project => !project.url).map(project => project.id);
     }
-    const [id] = deck.splice(Math.floor(Math.random() * deck.length), 1);
+    const [draw] = crypto.getRandomValues(new Uint32Array(1));
+    const [id] = deck.splice(Math.floor((draw / 2 ** 32) * deck.length), 1);
     preparePanel(id);
   }, { capture: true });
   lucky.hidden = false;

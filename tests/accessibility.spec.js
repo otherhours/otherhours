@@ -113,6 +113,23 @@ test("Appearance menu persists an override and can follow the system again", asy
   await expect(trigger).toBeFocused();
 });
 
+test("Surprise me cycles through the local demos and restores focus", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Surprise me" });
+  const heading = page.getByRole("dialog").getByRole("heading");
+  for (let round = 0; round < 2; round++) {
+    const titles = [];
+    for (let draw = 0; draw < 2; draw++) {
+      await trigger.press("Enter");
+      await expect(heading).toBeFocused();
+      titles.push(await heading.innerText());
+      await page.keyboard.press("Escape");
+      await expect(trigger).toBeFocused();
+    }
+    expect(titles.sort()).toEqual(["Openband", "Watchtower bell"]);
+  }
+});
+
 test("Watchtower can be won without a timer", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Take a quick watch", exact: true }).click();
