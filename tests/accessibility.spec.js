@@ -221,3 +221,49 @@ test("The arcade waits for Play, then opens the local player with a way back", a
   await expect(page.getByRole("link", { name: "Play Marshward" }))
     .toHaveAttribute("href", "/marshward/?play=1");
 });
+
+test("A stalled player can be retried and canceled without losing the guide", async ({ page }) => {
+  await page.clock.install();
+  await page.route("**/standing-keep/play.html?ui=3", route =>
+    route.fulfill({ contentType: "text/html", body: '<canvas tabindex="0"></canvas>' }));
+  await page.goto("/marshward/?play=1");
+  const player = page.frameLocator("#cabinet iframe").locator("canvas");
+  await expect(player).toBeVisible();
+  const send = (state, percent) => player.evaluate((_, payload) =>
+    parent.postMessage(payload, location.origin), { player: "marshward", state, percent });
+  await page.clock.fastForward(60_000);
+  await send("progress", 25);
+  await expect(page.locator("#load-progress")).toHaveJSProperty("value", 25);
+  await page.clock.fastForward(60_000);
+  await expect(page.locator("#launch")).toBeDisabled();
+  await send("progress", 25);
+  await page.clock.fastForward(31_000);
+  const retry = page.getByRole("button", { name: "Try again" });
+  await expect(retry).toBeFocused();
+  await expect(page.locator(".guide")).toBeVisible();
+  await expect(page.locator("#cabinet iframe")).toHaveCount(0);
+  await retry.click();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(retry).toBeFocused();
+  await retry.click();
+  await send("ready");
+  await page.clock.fastForward(91_000);
+  await expect(player).toBeFocused();
+  await expect(page.locator("#cover")).toBeHidden();
+});
+
+test("The active player reports full screen failure outside the hidden cover", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(document, "fullscreenEnabled", { value: true });
+    Element.prototype.requestFullscreen = async () => { throw new Error("Denied"); };
+  });
+  await page.route("**/standing-keep/play.html?ui=3", route => route.fulfill({
+    contentType: "text/html",
+    body: '<canvas tabindex="0"></canvas><script>parent.postMessage({player:"marshward",state:"ready"}, location.origin)</script>',
+  }));
+  await page.goto("/marshward/?play=1");
+  await page.getByRole("button", { name: "Full screen" }).click();
+  await expect(page.locator("#session-status")).toHaveText(/unavailable/);
+  await expect(page.locator("#session-status")).toBeVisible();
+  await expect(page.locator("#cover")).toBeHidden();
+});
