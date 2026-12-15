@@ -35,9 +35,11 @@ checks:
     - npm run test:deps
     - npm run build
     - npx --no-install playwright install --with-deps chromium --only-shell
-    - npx --no-install playwright test
+    - PLAYWRIGHT_JUNIT_OUTPUT_FILE=site-browser.xml npx --no-install playwright test --reporter=list,junit
 
   artifacts:
+    reports:
+      junit: site-browser.xml
     paths: [dist/]
     expire_in: 1 week
 
