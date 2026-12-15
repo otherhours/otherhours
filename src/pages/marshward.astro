@@ -14,11 +14,13 @@ import Site from '../components/Site.astro';
           <h2>Hold the keep.</h2>
           <p>Choose a pact. Raise your towers. Hold the road until the Hollow King arrives on wave ten.</p>
           <button type="button" id="launch" class="primer-button gold" hidden>Play Marshward</button>
+          <button type="button" id="cancel-load" class="primer-button" hidden>Cancel</button>
           <progress id="load-progress" max="100" value="0" aria-label="Game download" hidden></progress>
           <span id="load-status" role="status"></span>
           <noscript>Enable JavaScript to play Marshward in your browser.</noscript>
         </div>
       </div>
+      <span id="session-status" role="status"></span>
     </section>
     <div class="guide">
       <p><strong>How to play</strong> Choose a blueprint with the mouse or keys 1–3. Select a site to build, then launch the wave. Esc cancels placement.</p>
@@ -93,6 +95,16 @@ import Site from '../components/Site.astro';
     max-width: 31ch;
   }
   #launch:disabled { opacity: 1; cursor: progress; }
+  #session-status:not(:empty) {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    padding: var(--primer-space-small-100);
+    color: var(--cream);
+    background: var(--forest);
+    pointer-events: none;
+    text-align: center;
+  }
   #load-progress {
     display: block;
     width: min(100%, 16rem);

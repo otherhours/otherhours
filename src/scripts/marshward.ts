@@ -4,9 +4,28 @@ const launch = document.querySelector<HTMLButtonElement>("#launch")!;
 const fullscreen = document.querySelector<HTMLButtonElement>("#fullscreen")!;
 const status = document.querySelector<HTMLElement>("#load-status")!;
 const meter = document.querySelector<HTMLProgressElement>("#load-progress")!;
+const cancel = document.querySelector<HTMLButtonElement>("#cancel-load")!;
+const sessionStatus = document.querySelector<HTMLElement>("#session-status")!;
 let frame: HTMLIFrameElement | null = null;
+let timeout: number | undefined;
+
+function waitForProgress(candidate: HTMLIFrameElement) {
+  window.clearTimeout(timeout);
+  timeout = window.setTimeout(() => {
+    if (candidate === frame && candidate.inert) showError("Loading stalled. Please try again.");
+  }, 90_000);
+}
+
+function stopWaiting() {
+  window.clearTimeout(timeout);
+  timeout = undefined;
+  cancel.hidden = true;
+}
 
 function showError(message: string) {
+  stopWaiting();
+  document.body.classList.remove("in-session");
+  sessionStatus.textContent = "";
   frame?.remove();
   frame = null;
   cover.hidden = false;
@@ -19,7 +38,8 @@ function showError(message: string) {
 }
 
 function revealGame() {
-  if (!frame) return;
+  if (!frame?.inert) return;
+  stopWaiting();
   cover.hidden = true;
   frame.inert = false;
   fullscreen.hidden = !document.fullscreenEnabled;
@@ -34,7 +54,9 @@ function start() {
   status.textContent = "Downloading Marshward…";
   meter.value = 0;
   meter.hidden = false;
-  frame = document.createElement("iframe");
+  cancel.hidden = false;
+  const candidate = document.createElement("iframe");
+  frame = candidate;
   frame.title = "Play Marshward — The Standing Keep";
   frame.src = "/standing-keep/play.html?ui=3";
   frame.allow = "autoplay; fullscreen";
@@ -42,9 +64,12 @@ function start() {
   frame.inert = true;
   frame.addEventListener("load", () => {
     // Keep the earlier player usable if a cached release shell is returned.
-    if (frame?.contentDocument?.querySelector('script[src="play-v2.js"]')) revealGame();
+    if (candidate === frame && candidate.contentDocument?.querySelector('script[src="play-v2.js"]')) revealGame();
   }, { once: true });
-  frame.addEventListener("error", () => showError("The player could not load."), { once: true });
+  frame.addEventListener("error", () => {
+    if (candidate === frame && candidate.inert) showError("The player could not load.");
+  }, { once: true });
+  waitForProgress(candidate);
   cabinet.prepend(frame);
 }
 
@@ -56,7 +81,9 @@ window.addEventListener("message", event => {
     revealGame();
   } else if (data.state === "error") {
     showError(data.message || "Marshward could not start.");
-  } else if (data.state === "progress" && Number.isFinite(data.percent)) {
+  } else if (data.state === "progress" && frame.inert && Number.isFinite(data.percent) &&
+      data.percent > meter.value && data.percent <= 100) {
+    waitForProgress(frame);
     meter.value = data.percent;
     launch.textContent = data.percent === 100 ? "Opening the war table…" : `Loading · ${data.percent}%`;
     if (data.percent === 100) status.textContent = "Opening the war table…";
@@ -65,12 +92,21 @@ window.addEventListener("message", event => {
 
 launch.hidden = false;
 launch.addEventListener("click", start);
+cancel.addEventListener("click", () => {
+  if (frame?.inert) showError("Loading canceled.");
+});
+window.addEventListener("pagehide", () => {
+  if (frame?.inert) showError("Loading interrupted.");
+});
 fullscreen.addEventListener("click", async () => {
+  const candidate = frame;
+  if (!candidate || candidate.inert) return;
+  sessionStatus.textContent = "";
   try {
     await cabinet.requestFullscreen();
-    frame?.contentDocument?.querySelector("canvas")?.focus({ preventScroll: true });
+    if (candidate === frame) candidate.contentDocument?.querySelector("canvas")?.focus({ preventScroll: true });
   } catch {
-    status.textContent = "Full screen is unavailable in this browser.";
+    if (candidate === frame) sessionStatus.textContent = "Full screen is unavailable in this browser.";
   }
 });
 
